@@ -41,12 +41,12 @@
       --warning-bg: #fbf4e6;
       --warning-border: #e7cfa3;
 
-      --radius-lg: 10px;
-      --radius-md: 7px;
-      --radius-sm: 5px;
+      --radius-lg: 12px;
+      --radius-md: 8px;
+      --radius-sm: 6px;
 
-      --shadow-sm: 0 1px 2px rgba(38, 28, 23, 0.05);
-      --shadow-card: 0 4px 20px rgba(38, 28, 23, 0.06);
+      --shadow-sm: 0 2px 6px rgba(38, 28, 23, 0.04);
+      --shadow-card: 0 8px 24px rgba(38, 28, 23, 0.07);
       --shadow-modal: 0 24px 48px rgba(38, 28, 23, 0.16), 0 8px 16px rgba(38, 28, 23, 0.08);
 
       --font-display: 'Playfair Display', Georgia, Cambria, "Times New Roman", serif;
@@ -193,7 +193,7 @@
     }
 
     .btn:disabled {
-      opacity: 0.6;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -325,7 +325,7 @@
       border-top-color: var(--danger) !important;
     }
 
-    /* ================= 2. MAIN EDITORIAL BLOG INTERFACE ================= */
+    /* ================= 2. MAIN JOURNAL INTERFACE ================= */
     .app-container {
       display: none;
       min-height: 100vh;
@@ -336,11 +336,11 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(253, 250, 244, 0.92);
+      background: rgba(253, 250, 244, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-light);
-      padding: 12px 28px;
+      padding: 11px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -356,7 +356,7 @@
 
     .brand-name {
       font-family: var(--font-display);
-      font-size: 1.32rem;
+      font-size: 1.28rem;
       font-weight: 600;
       color: var(--ink-espresso);
       letter-spacing: -0.01em;
@@ -455,155 +455,201 @@
       margin: 0 2px;
     }
 
-    /* ================= 3. FULL-WIDTH EDITORIAL READING COLUMN ================= */
+    /* Warm Header Banner (inspired by clean journal gallery) */
+    .journal-banner {
+      width: 100%;
+      height: 132px;
+      background: linear-gradient(180deg, #e7c9a6 0%, #f1dec6 52%, var(--bg-parchment) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 24px;
+    }
+
+    .banner-wordmark {
+      font-family: var(--font-display);
+      font-size: 2.35rem;
+      font-weight: 600;
+      color: var(--ink-espresso);
+      letter-spacing: 0.01em;
+      opacity: 0.92;
+    }
+
+    /* ================= 3. CENTERED GALLERY SHELL & CARD GRID ================= */
     .blog-shell {
       width: 100%;
-      max-width: 100%;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 36px 28px 100px;
+      padding: 12px 32px 96px;
       flex: 1;
     }
 
-    .blog-masthead {
-      text-align: center;
-      padding-bottom: 34px;
-      margin-bottom: 40px;
+    .journal-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      margin-bottom: 28px;
       border-bottom: 1px solid var(--border-light);
-      position: relative;
     }
 
-    .blog-masthead::after {
-      content: "✦";
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--bg-parchment);
-      padding: 0 14px;
-      color: var(--accent-bronze);
-      font-size: 0.78rem;
+    .journal-header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     .masthead-kicker {
       font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--accent-bronze);
-      margin-bottom: 10px;
     }
 
     .masthead-title {
       font-family: var(--font-display);
-      font-size: 2.65rem;
+      font-size: 2rem;
       font-weight: 600;
       color: var(--ink-espresso);
       line-height: 1.15;
-      margin-bottom: 10px;
     }
 
     .masthead-meta {
       font-family: var(--font-serif);
       font-style: italic;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       color: var(--ink-secondary);
-      margin-bottom: 24px;
     }
 
-    .masthead-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
+    /* 3-Column Card Grid: Left to Right, Latest to Oldest */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      align-items: stretch;
     }
 
-    .posts-feed {
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Individual Blog Post */
-    .blog-post {
+    .journal-card {
       background: var(--bg-paper);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-lg);
-      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      min-height: 255px;
     }
 
-    .blog-post:hover {
+    .journal-card:hover {
+      transform: translateY(-3px);
       border-color: var(--border-strong);
       box-shadow: var(--shadow-card);
     }
 
-    .post-separator {
+    .card-preview {
+      padding: 20px 22px 16px;
+      flex: 1;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      margin: 26px 0;
-      color: var(--accent-bronze);
-      opacity: 0.65;
-      font-size: 0.72rem;
-      user-select: none;
+      flex-direction: column;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-paper) 100%);
     }
 
-    .post-separator::before,
-    .post-separator::after {
-      content: "";
-      width: 48px;
-      height: 1px;
-      background: var(--border-strong);
-    }
-
-    .post-header {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 18px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border-light);
-    }
-
-    .post-heading {
+    .card-title {
       font-family: var(--font-display);
-      font-size: 1.65rem;
+      font-size: 1.16rem;
       font-weight: 600;
-      line-height: 1.3;
+      line-height: 1.35;
       color: var(--ink-espresso);
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       word-break: break-word;
     }
 
-    .post-tools {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      padding-top: 4px;
+    .card-excerpt {
+      font-family: var(--font-serif);
+      font-size: 0.9rem;
+      line-height: 1.72;
+      color: var(--ink-body);
+      display: -webkit-box;
+      -webkit-line-clamp: 5;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      white-space: pre-line;
+      word-break: break-word;
     }
 
-    .read-time {
-      font-size: 0.74rem;
-      color: var(--ink-muted);
-      margin-right: 4px;
+    body.sans-reading .card-excerpt,
+    body.sans-reading .reader-body {
+      font-family: var(--font-sans);
+    }
+
+    .card-footer {
+      padding: 12px 16px 12px 22px;
+      background: var(--bg-paper-soft);
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .card-date-badge {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
       white-space: nowrap;
+    }
+
+    .card-photo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-bronze);
+      background: var(--bg-paper);
+      border: 1px solid var(--border-light);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     .icon-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--ink-muted);
-      width: 30px;
-      height: 30px;
+      color: var(--ink-secondary);
+      width: 34px;
+      height: 34px;
       border-radius: var(--radius-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       transition: all 0.15s ease;
-      font-size: 0.85rem;
     }
 
     .icon-btn:hover {
@@ -612,85 +658,73 @@
       border-color: var(--border-light);
     }
 
+    .icon-btn.edit svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .icon-btn.delete svg {
+      width: 18px;
+      height: 18px;
+    }
+
     .icon-btn.delete:hover {
       background: var(--danger-bg);
       border-color: var(--danger-border);
       color: var(--danger);
     }
 
-    .post-body {
-      font-family: var(--font-serif);
-      color: var(--ink-body);
-      font-size: 1.07rem;
-      line-height: 1.9;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    body.sans-reading .post-body {
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      line-height: 1.82;
-    }
-
-    /* Post Photo Gallery */
-    .post-photos {
-      margin-top: 24px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
-    }
-
-    .post-photos.single {
-      grid-template-columns: minmax(0, 560px);
-    }
-
-    .photo-tile {
-      position: relative;
-      background: var(--bg-paper-soft);
-      border: 1px solid var(--border-light);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      min-height: 170px;
+    /* Pagination */
+    .pagination-bar {
+      margin-top: 38px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-light);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .photo-tile.loaded {
-      cursor: zoom-in;
-      min-height: 0;
+    .page-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .photo-tile.loaded:hover {
+    .page-btn:hover:not(:disabled):not(.active) {
+      background: var(--bg-hover);
       border-color: var(--accent-bronze);
-      box-shadow: var(--shadow-card);
-      transform: translateY(-1px);
     }
 
-    .photo-tile img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      display: block;
+    .page-btn.active {
+      background: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #fdfaf4;
     }
 
-    .post-photos.single .photo-tile img {
-      height: auto;
-      max-height: 440px;
-      object-fit: cover;
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
     }
 
-    .photo-placeholder {
-      font-size: 0.78rem;
+    .page-info {
+      font-size: 0.8rem;
       color: var(--ink-muted);
-      font-style: italic;
-      padding: 20px;
-      text-align: center;
+      margin-left: 8px;
     }
 
     .empty-state {
+      grid-column: 1 / -1;
       text-align: center;
       padding: 64px 28px;
       background: var(--bg-paper);
@@ -712,12 +746,12 @@
       margin-bottom: 22px;
     }
 
-    /* ================= 4. MODALS (WRITER, LIGHTBOX & SETTINGS) ================= */
+    /* ================= 4. MODALS (READER, WRITER, LIGHTBOX & SETTINGS) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(38, 28, 23, 0.48);
+      background: rgba(38, 28, 23, 0.5);
       backdrop-filter: blur(3px);
       -webkit-backdrop-filter: blur(3px);
       display: none;
@@ -737,7 +771,7 @@
       border: 1px solid var(--border-light);
       border-top: 3px solid var(--accent-burgundy);
       border-radius: var(--radius-lg);
-      padding: 30px 32px;
+      padding: 30px 34px;
       box-shadow: var(--shadow-modal);
       max-height: 92vh;
       overflow-y: auto;
@@ -747,8 +781,9 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
       margin-bottom: 22px;
-      padding-bottom: 12px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -758,18 +793,129 @@
       color: var(--ink-espresso);
     }
 
+    /* Reader Modal Styling */
+    .reader-date-kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-bronze);
+      margin-bottom: 4px;
+    }
+
+    .reader-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--ink-espresso);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .reader-body {
+      font-family: var(--font-serif);
+      color: var(--ink-body);
+      font-size: 1.08rem;
+      line-height: 1.92;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .post-photos {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .post-photos.single {
+      grid-template-columns: minmax(0, 560px);
+    }
+
+    .photo-tile {
+      position: relative;
+      background: var(--bg-paper-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      min-height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .photo-tile.loaded {
+      cursor: zoom-in;
+      min-height: 0;
+    }
+
+    .photo-tile.loaded:hover {
+      border-color: var(--accent-bronze);
+      box-shadow: var(--shadow-card);
+      transform: translateY(-1px);
+    }
+
+    .photo-tile img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .post-photos.single .photo-tile img {
+      height: auto;
+      max-height: 440px;
+      object-fit: cover;
+    }
+
+    .photo-placeholder {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-style: italic;
+      padding: 20px;
+      text-align: center;
+    }
+
+    /* Writer Inputs */
+    .writer-top-row {
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      gap: 16px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    .writer-date-input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--ink-espresso);
+      outline: none;
+    }
+
+    .writer-date-input:focus {
+      border-color: var(--accent-burgundy);
+      box-shadow: 0 0 0 3px rgba(122, 40, 50, 0.1);
+    }
+
     .writer-heading-input {
       width: 100%;
       background: transparent;
       border: none;
       border-bottom: 1px solid var(--border-strong);
-      padding: 8px 2px 12px;
+      padding: 8px 2px 10px;
       font-family: var(--font-display);
-      font-size: 1.55rem;
+      font-size: 1.48rem;
       font-weight: 600;
       color: var(--ink-espresso);
       outline: none;
-      margin-bottom: 18px;
       transition: border-color 0.18s ease;
     }
 
@@ -889,13 +1035,13 @@
       position: absolute;
       top: 5px;
       right: 5px;
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
       border: none;
-      background: rgba(38, 28, 23, 0.76);
+      background: rgba(38, 28, 23, 0.78);
       color: #fdfaf4;
-      font-size: 0.72rem;
+      font-size: 0.75rem;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -1010,6 +1156,12 @@
     .toast.success { border-left-color: var(--success); }
     .toast.error { border-left-color: var(--danger); }
 
+    @media (max-width: 980px) {
+      .posts-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 720px) {
       .topbar {
         padding: 12px 16px;
@@ -1024,19 +1176,20 @@
       .topbar-divider {
         display: none;
       }
+      .journal-banner {
+        height: 98px;
+      }
+      .banner-wordmark {
+        font-size: 1.85rem;
+      }
       .blog-shell {
-        padding: 28px 16px 76px;
+        padding: 12px 16px 76px;
       }
-      .masthead-title {
-        font-size: 2.1rem;
+      .posts-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
       }
-      .blog-post {
-        padding: 24px 20px;
-      }
-      .post-heading {
-        font-size: 1.38rem;
-      }
-      .post-photos {
+      .writer-top-row {
         grid-template-columns: 1fr;
       }
       .auth-card {
@@ -1232,7 +1385,7 @@
     </div>
   </div>
 
-  <!-- ================= 2. UNLOCKED EDITORIAL BLOG VIEW ================= -->
+  <!-- ================= 2. UNLOCKED JOURNAL GALLERY VIEW ================= -->
   <div id="appContainer" class="app-container">
 
     <header class="topbar">
@@ -1247,7 +1400,7 @@
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <input type="text" id="searchInput" placeholder="Search entries..." oninput="renderFeed()" />
+          <input type="text" id="searchInput" placeholder="Search entries..." oninput="onSearchChange()" />
         </div>
 
         <button class="btn btn-ghost" id="fontToggleBtn" onclick="toggleReadingFont()" title="Switch reading typeface">
@@ -1283,24 +1436,52 @@
       </div>
     </header>
 
+    <div class="journal-banner">
+      <span class="banner-wordmark" id="bannerTitle">Journal</span>
+    </div>
+
     <main class="blog-shell">
-      <section class="blog-masthead">
-        <div class="masthead-kicker" id="mastheadKicker">Private Encrypted Journal</div>
-        <h1 class="masthead-title" id="blogTitle">Pranav Diary</h1>
-        <p class="masthead-meta" id="entryCountLabel">Personal reflections, encrypted end-to-end.</p>
-        <div class="masthead-actions">
+      <section class="journal-header">
+        <div class="journal-header-left">
+          <div class="masthead-kicker" id="mastheadKicker">Private Encrypted Journal</div>
+          <h1 class="masthead-title" id="blogTitle">Pranav Diary</h1>
+          <p class="masthead-meta" id="entryCountLabel">Personal reflections, sorted by date.</p>
+        </div>
+        <div>
           <button class="btn btn-primary" onclick="openPostModal()">
             + New Entry
           </button>
         </div>
       </section>
 
-      <div id="postsFeed" class="posts-feed"></div>
+      <div id="postsFeed" class="posts-grid"></div>
+      <div id="paginationBar" class="pagination-bar" style="display: none;"></div>
     </main>
 
   </div>
 
-  <!-- ================= MODAL 1: WRITE / EDIT POST WITH COMPRESSED PHOTOS ================= -->
+  <!-- ================= MODAL 0: READ ENTRY MODAL ================= -->
+  <div id="readModal" class="modal-backdrop" onclick="closeReadModal(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="reader-date-kicker" id="readerDate"></div>
+          <div style="font-size: 0.78rem; color: var(--ink-muted);" id="readerReadTime"></div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 6px;">
+          <button type="button" class="icon-btn edit" id="readerEditBtn" title="Edit Entry"></button>
+          <button type="button" class="icon-btn delete" id="readerDeleteBtn" title="Delete Entry"></button>
+          <button type="button" class="icon-btn" onclick="closeReadModal()" title="Close">✕</button>
+        </div>
+      </div>
+
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <div class="reader-body" id="readerBody"></div>
+      <div id="readerPhotos"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1: WRITE / EDIT POST WITH FIXED DATE & PHOTOS ================= -->
   <div id="postModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
@@ -1310,18 +1491,27 @@
       <form id="postForm">
         <input type="hidden" id="editPostId" />
 
-        <input
-          type="text"
-          id="postHeading"
-          class="writer-heading-input"
-          placeholder="Heading (add your date & title here)..."
-          required
-        />
+        <div class="writer-top-row">
+          <div>
+            <label class="form-label" for="postDate">Entry Date</label>
+            <input type="date" id="postDate" class="writer-date-input" required />
+          </div>
+          <div>
+            <label class="form-label" for="postHeading">Title</label>
+            <input
+              type="text"
+              id="postHeading"
+              class="writer-heading-input"
+              placeholder="Title for this day..."
+              required
+            />
+          </div>
+        </div>
 
         <textarea
           id="postContent"
           class="writer-body-input"
-          placeholder="Write freely..."
+          placeholder="Write what happened on this date..."
           oninput="updateWordCount()"
           required
         ></textarea>
@@ -1417,7 +1607,7 @@
 
   <script>
     /********************************************************************
-     * 1. CONFIGURATION & SESSION STATE
+     * 1. CONFIGURATION, ICONS & SESSION STATE
      ********************************************************************/
     const DEFAULT_CONFIG = {
       owner: 'pranavkmishra18',
@@ -1433,10 +1623,28 @@
     const MAX_PHOTOS_PER_POST = 6;
     const MAX_IMAGE_EDGE = 1280; // px
     const IMAGE_QUALITY = 0.76;
+    const POSTS_PER_PAGE = 12;
+
+    const EDIT_ICON_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+    `;
+
+    const TRASH_ICON_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="3 6 5 6 21 6"></polyline>
+        <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+      </svg>
+    `;
 
     let session = {
       unlocked: false,
-      storageMode: 'github', // 'github' (Admin) | 'local' (Public Visitor)
+      storageMode: 'github',
       email: null,
       userHash: null,
       password: null,
@@ -1451,16 +1659,36 @@
       authSha: null,
       authRegistry: null,
       diaryData: { mediaKey: null, posts: [] },
-      mediaCache: new Map(), // photoId -> decrypted dataUrl (cleared on lock)
-      mediaPending: new Map(), // photoId -> in-flight Promise
+      mediaCache: new Map(),
+      mediaPending: new Map(),
       lastActivity: Date.now(),
       timerInterval: null,
       pendingAdminRecovery: null
     };
 
-    // Temporary state while Write/Edit modal is open
+    let currentPage = 1;
+    let activeReadPostId = null;
     let draftPhotos = [];
     let removedGithubPhotoPaths = [];
+
+    function getLocalDateIso(timestamp = Date.now()) {
+      const d = new Date(timestamp);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function formatDisplayDate(isoDate) {
+      if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return 'Undated';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dateObj = new Date(y, m - 1, d);
+      return dateObj.toLocaleDateString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
 
     function applySavedFontPref() {
       const pref = localStorage.getItem('diary_blog_font_pref') || 'serif';
@@ -1578,7 +1806,6 @@
       return JSON.parse(dec.decode(new Uint8Array(plainBuffer)));
     }
 
-    // Fast, full-entropy 256-bit key stored inside encrypted diary.json for instant photo encryption/decryption
     function ensureMediaKey() {
       if (!session.diaryData.mediaKey) {
         const raw = crypto.getRandomValues(new Uint8Array(32));
@@ -1665,7 +1892,6 @@
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
 
-            // Prefer WebP; fall back to JPEG if browser does not encode WebP
             let dataUrl = canvas.toDataURL('image/webp', IMAGE_QUALITY);
             if (!dataUrl.startsWith('data:image/webp')) {
               dataUrl = canvas.toDataURL('image/jpeg', IMAGE_QUALITY);
@@ -1697,7 +1923,7 @@
     }
 
     /********************************************************************
-     * 4. SEAMLESS MIGRATION (MONTHS/DATES -> FLAT BLOG POSTS + PHOTOS)
+     * 4. SEAMLESS MIGRATION & DATE NORMALIZATION
      ********************************************************************/
     function createStarterDiaryData(name = 'Pranav') {
       const now = Date.now();
@@ -1706,8 +1932,9 @@
         posts: [
           {
             id: 'p_' + now,
+            entryDate: getLocalDateIso(now),
             heading: `Welcome to ${name === 'Pranav' ? 'Pranav Diary' : name + "'s Diary"}`,
-            content: 'Your private journal is encrypted end-to-end with AES-256 using your Email and Password.\n\nWrite your dates, titles, and reflections freely—and attach compressed photos anytime.',
+            content: 'Your private journal is encrypted end-to-end with AES-256 using your Email and Password.\n\nEach entry is anchored to its date and sorted chronologically from latest to oldest.',
             photos: [],
             createdAt: now,
             updatedAt: now
@@ -1722,18 +1949,25 @@
       }
 
       if (Array.isArray(rawData.posts)) {
-        const posts = rawData.posts.map((p, idx) => ({
-          id: p.id || `p_${Date.now()}_${idx}`,
-          heading: String(p.heading || 'Untitled Entry'),
-          content: String(p.content || ''),
-          photos: Array.isArray(p.photos) ? p.photos : [],
-          createdAt: typeof p.createdAt === 'number' ? p.createdAt : (p.updatedAt || Date.now() - idx * 1000),
-          updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : Date.now()
-        }));
+        const posts = rawData.posts.map((p, idx) => {
+          const created = typeof p.createdAt === 'number' ? p.createdAt : (p.updatedAt || Date.now() - idx * 1000);
+          const validDate = typeof p.entryDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.entryDate)
+            ? p.entryDate
+            : getLocalDateIso(created);
+
+          return {
+            id: p.id || `p_${Date.now()}_${idx}`,
+            entryDate: validDate,
+            heading: String(p.heading || 'Untitled Entry'),
+            content: String(p.content || ''),
+            photos: Array.isArray(p.photos) ? p.photos : [],
+            createdAt: created,
+            updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : created
+          };
+        });
         return { mediaKey: rawData.mediaKey || null, posts };
       }
 
-      // Backward-compatible migration from legacy Months -> Entries structure
       if (Array.isArray(rawData.months)) {
         const sortedMonths = [...rawData.months].sort((a, b) =>
           (b.sortKey || '').localeCompare(a.sortKey || '')
@@ -1751,12 +1985,7 @@
           entries.forEach((entry, idx) => {
             const datePart = (entry.dateLabel || '').trim();
             const titlePart = (entry.title || '').trim();
-            let heading = 'Untitled Entry';
-
-            if (datePart && titlePart) heading = `${datePart} — ${titlePart}`;
-            else if (titlePart) heading = titlePart;
-            else if (datePart) heading = datePart;
-            else if (month.label) heading = month.label;
+            let heading = titlePart || datePart || month.label || 'Untitled Entry';
 
             let parsedTime = entry.updatedAt || null;
             if (!parsedTime && entry.isoDate) {
@@ -1768,8 +1997,13 @@
               parsedTime = fallbackBase;
             }
 
+            const entryDate = (entry.isoDate && /^\d{4}-\d{2}-\d{2}$/.test(entry.isoDate))
+              ? entry.isoDate
+              : getLocalDateIso(parsedTime);
+
             migratedPosts.push({
               id: entry.id || `p_${parsedTime}_${idx}`,
+              entryDate,
               heading,
               content: String(entry.content || ''),
               photos: [],
@@ -1867,7 +2101,7 @@
           body: JSON.stringify({ message, sha: existing.sha })
         });
       } catch {
-        // Best-effort cleanup; ignore errors so primary save flow stays smooth
+        // Best-effort cleanup
       }
     }
 
@@ -1894,6 +2128,9 @@
     async function initApp() {
       applySavedFontPref();
       setupPhotoInputHandlers();
+
+      document.getElementById('readerEditBtn').innerHTML = EDIT_ICON_SVG;
+      document.getElementById('readerDeleteBtn').innerHTML = TRASH_ICON_SVG;
 
       try {
         const authFile = await loadLatestAuthRegistry();
@@ -2103,7 +2340,6 @@
         const v3Hash = await hashEmailToId(email);
         const v2Hash = await computeLegacyV2Hash(email);
 
-        // 1. Check Cloud Admin Registry first
         const freshAuth = await loadLatestAuthRegistry();
         if (freshAuth && freshAuth.content && freshAuth.content.users) {
           session.authRegistry = freshAuth.content;
@@ -2171,7 +2407,6 @@
           return;
         }
 
-        // 2. Otherwise check Local Browser Accounts
         const localUsers = getLocalUsersMap();
         const localRecord = localUsers[v3Hash];
 
@@ -2572,11 +2807,14 @@
       session.mediaPending.clear();
       draftPhotos = [];
       removedGithubPhotoPaths = [];
+      activeReadPostId = null;
+      currentPage = 1;
       document.title = 'Personal Diary';
 
       closeLightbox();
       document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
       document.getElementById('postsFeed').innerHTML = '';
+      document.getElementById('paginationBar').style.display = 'none';
       document.getElementById('searchInput').value = '';
 
       document.getElementById('appContainer').style.display = 'none';
@@ -2586,7 +2824,7 @@
     }
 
     /********************************************************************
-     * 14. ENCRYPTED PHOTO LOADING, LIGHTBOX & EDITORIAL FEED
+     * 14. GALLERY FEED, PAGINATION, READER MODAL & ENCRYPTED PHOTOS
      ********************************************************************/
     function enterUnlockedApp() {
       document.getElementById('authWrapper').style.display = 'none';
@@ -2598,6 +2836,7 @@
       document.title = journalName;
       document.getElementById('brandName').innerHTML = `${escapeHtml(journalName)}<span class="brand-dot">.</span>`;
       document.getElementById('blogTitle').textContent = journalName;
+      document.getElementById('bannerTitle').textContent = 'Journal';
       document.getElementById('userBadge').textContent = isAdminCloud
         ? 'Cloud Vault · AES-256'
         : 'Device Vault · AES-256';
@@ -2607,16 +2846,24 @@
 
       document.getElementById('adminSettingsBtn').style.display = isAdminCloud ? 'inline-flex' : 'none';
 
+      currentPage = 1;
       startInactivityWatcher();
       sortPosts();
       renderFeed();
     }
 
+    // Strict chronological sort by entryDate (Latest -> Oldest). Editing never moves an entry to the top.
     function sortPosts() {
       if (!session.diaryData || !Array.isArray(session.diaryData.posts)) {
         session.diaryData = { mediaKey: null, posts: [] };
       }
-      session.diaryData.posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      session.diaryData.posts.sort((a, b) => {
+        const dateA = a.entryDate || getLocalDateIso(a.createdAt || 0);
+        const dateB = b.entryDate || getLocalDateIso(b.createdAt || 0);
+        const cmp = dateB.localeCompare(dateA);
+        if (cmp !== 0) return cmp;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
     }
 
     async function saveDiaryChanges(commitMsg = 'Update encrypted diary') {
@@ -2647,7 +2894,7 @@
             localUsers[session.userHash].encryptedDiary = encryptedDiary;
             try {
               saveLocalUsersMap(localUsers);
-            } catch (quotaErr) {
+            } catch {
               throw new Error('Browser storage is full. Try removing a photo.');
             }
           }
@@ -2715,8 +2962,8 @@
       tileEl.classList.add('loaded');
     }
 
-    function hydrateFeedPhotos() {
-      const tiles = document.querySelectorAll('.photo-tile[data-storage="github"]');
+    function hydratePhotoTiles(containerEl) {
+      const tiles = containerEl.querySelectorAll('.photo-tile[data-storage="github"]');
       tiles.forEach(async (tile) => {
         const photoId = tile.getAttribute('data-photo-id');
         const path = tile.getAttribute('data-photo-path');
@@ -2755,6 +3002,44 @@
       document.getElementById('lightboxImage').src = '';
     }
 
+    function onSearchChange() {
+      currentPage = 1;
+      renderFeed();
+    }
+
+    function goToPage(page) {
+      currentPage = page;
+      renderFeed();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderPagination(totalItems, totalPages) {
+      const bar = document.getElementById('paginationBar');
+      if (totalPages <= 1) {
+        bar.style.display = 'none';
+        bar.innerHTML = '';
+        return;
+      }
+
+      bar.style.display = 'flex';
+      let buttonsHtml = `
+        <button type="button" class="page-btn" onclick="goToPage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>← Prev</button>
+      `;
+
+      for (let p = 1; p <= totalPages; p++) {
+        buttonsHtml += `
+          <button type="button" class="page-btn ${p === currentPage ? 'active' : ''}" onclick="goToPage(${p})">${p}</button>
+        `;
+      }
+
+      buttonsHtml += `
+        <button type="button" class="page-btn" onclick="goToPage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>Next →</button>
+        <span class="page-info">Page ${currentPage} of ${totalPages} (${totalItems} entries)</span>
+      `;
+
+      bar.innerHTML = buttonsHtml;
+    }
+
     function renderFeed() {
       const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
       const feed = document.getElementById('postsFeed');
@@ -2764,22 +3049,25 @@
       if (countLabel) {
         countLabel.textContent = allPosts.length === 0
           ? 'A quiet page waiting for your first thought.'
-          : `${allPosts.length} ${allPosts.length === 1 ? 'private entry' : 'private entries'} · Encrypted end-to-end`;
+          : `${allPosts.length} ${allPosts.length === 1 ? 'private entry' : 'private entries'} · Sorted latest to oldest`;
       }
 
       const filtered = allPosts.filter(post => {
         if (!query) return true;
         return (
           (post.heading || '').toLowerCase().includes(query) ||
-          (post.content || '').toLowerCase().includes(query)
+          (post.content || '').toLowerCase().includes(query) ||
+          formatDisplayDate(post.entryDate).toLowerCase().includes(query) ||
+          (post.entryDate || '').includes(query)
         );
       });
 
       if (allPosts.length === 0) {
+        document.getElementById('paginationBar').style.display = 'none';
         feed.innerHTML = `
           <div class="empty-state">
             <h3>Your Journal Awaits</h3>
-            <p>Begin with a heading and whatever is on your mind today.</p>
+            <p>Pick a date and write whatever is on your mind today.</p>
             <button type="button" class="btn btn-primary" onclick="openPostModal()">+ Write First Entry</button>
           </div>
         `;
@@ -2787,6 +3075,7 @@
       }
 
       if (filtered.length === 0) {
+        document.getElementById('paginationBar').style.display = 'none';
         feed.innerHTML = `
           <div class="empty-state">
             <h3>No Matching Entries</h3>
@@ -2796,59 +3085,121 @@
         return;
       }
 
-      feed.innerHTML = filtered.map((post, idx) => {
-        const photos = Array.isArray(post.photos) ? post.photos : [];
-        const photosHtml = photos.length > 0
-          ? `<div class="post-photos ${photos.length === 1 ? 'single' : ''}">
-              ${photos.map(ph => {
-                if (ph.storage === 'inline' && isSafeImageDataUrl(ph.dataUrl)) {
-                  return `
-                    <div class="photo-tile loaded" data-storage="inline" data-photo-id="${escapeHtml(ph.id)}">
-                      <img src="${ph.dataUrl}" alt="Attached diary photo" loading="lazy" />
-                    </div>
-                  `;
-                }
-                const cached = session.mediaCache.get(ph.id);
-                if (cached && isSafeImageDataUrl(cached)) {
-                  return `
-                    <div class="photo-tile loaded" data-storage="github" data-photo-id="${escapeHtml(ph.id)}" data-photo-path="${escapeHtml(ph.path)}">
-                      <img src="${cached}" alt="Attached diary photo" loading="lazy" />
-                    </div>
-                  `;
-                }
-                return `
-                  <div class="photo-tile" data-storage="github" data-photo-id="${escapeHtml(ph.id)}" data-photo-path="${escapeHtml(ph.path)}">
-                    <div class="photo-placeholder">Decrypting photo…</div>
-                  </div>
-                `;
-              }).join('')}
-            </div>`
+      const totalPages = Math.max(1, Math.ceil(filtered.length / POSTS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * POSTS_PER_PAGE;
+      const pagePosts = filtered.slice(startIdx, startIdx + POSTS_PER_PAGE);
+
+      feed.innerHTML = pagePosts.map((post) => {
+        const photoCount = Array.isArray(post.photos) ? post.photos.length : 0;
+        const photoChip = photoCount > 0
+          ? `<span class="card-photo-chip">${photoCount} ${photoCount === 1 ? 'photo' : 'photos'}</span>`
           : '';
 
         return `
-          <article class="blog-post" data-post-id="${escapeHtml(post.id)}">
-            <div class="post-header">
-              <h2 class="post-heading">${escapeHtml(post.heading)}</h2>
-              <div class="post-tools">
-                <span class="read-time">${estimateReadTime(post.content)}</span>
-                <button type="button" class="icon-btn" data-action="edit" data-post-id="${escapeHtml(post.id)}" title="Edit Entry">✎</button>
-                <button type="button" class="icon-btn delete" data-action="delete" data-post-id="${escapeHtml(post.id)}" title="Delete Entry">✕</button>
+          <article class="journal-card" data-post-id="${escapeHtml(post.id)}">
+            <div class="card-preview">
+              <h2 class="card-title">${escapeHtml(post.heading)}</h2>
+              <div class="card-excerpt">${escapeHtml(post.content)}</div>
+            </div>
+            <div class="card-footer">
+              <div class="card-meta">
+                <span class="card-date-badge">${escapeHtml(formatDisplayDate(post.entryDate))}</span>
+                ${photoChip}
+              </div>
+              <div class="card-actions">
+                <button type="button" class="icon-btn edit" data-action="edit" data-post-id="${escapeHtml(post.id)}" title="Edit Entry">${EDIT_ICON_SVG}</button>
+                <button type="button" class="icon-btn delete" data-action="delete" data-post-id="${escapeHtml(post.id)}" title="Delete Entry">${TRASH_ICON_SVG}</button>
               </div>
             </div>
-            <div class="post-body">${escapeHtml(post.content)}</div>
-            ${photosHtml}
           </article>
-          ${idx < filtered.length - 1 ? '<div class="post-separator" aria-hidden="true">✦</div>' : ''}
         `;
       }).join('');
 
-      hydrateFeedPhotos();
+      renderPagination(filtered.length, totalPages);
     }
 
-    // Event delegation for Edit, Delete, and Lightbox clicks
+    function openReadModal(postId) {
+      const post = session.diaryData.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      activeReadPostId = post.id;
+      document.getElementById('readerDate').textContent = formatDisplayDate(post.entryDate);
+      document.getElementById('readerReadTime').textContent = estimateReadTime(post.content);
+      document.getElementById('readerTitle').textContent = post.heading || 'Untitled Entry';
+      document.getElementById('readerBody').textContent = post.content || '';
+
+      const photos = Array.isArray(post.photos) ? post.photos : [];
+      const photosContainer = document.getElementById('readerPhotos');
+
+      if (photos.length > 0) {
+        photosContainer.innerHTML = `
+          <div class="post-photos ${photos.length === 1 ? 'single' : ''}">
+            ${photos.map(ph => {
+              if (ph.storage === 'inline' && isSafeImageDataUrl(ph.dataUrl)) {
+                return `
+                  <div class="photo-tile loaded" data-storage="inline" data-photo-id="${escapeHtml(ph.id)}">
+                    <img src="${ph.dataUrl}" alt="Attached diary photo" loading="lazy" />
+                  </div>
+                `;
+              }
+              const cached = session.mediaCache.get(ph.id);
+              if (cached && isSafeImageDataUrl(cached)) {
+                return `
+                  <div class="photo-tile loaded" data-storage="github" data-photo-id="${escapeHtml(ph.id)}" data-photo-path="${escapeHtml(ph.path)}">
+                    <img src="${cached}" alt="Attached diary photo" loading="lazy" />
+                  </div>
+                `;
+              }
+              return `
+                <div class="photo-tile" data-storage="github" data-photo-id="${escapeHtml(ph.id)}" data-photo-path="${escapeHtml(ph.path)}">
+                  <div class="photo-placeholder">Decrypting photo…</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        hydratePhotoTiles(photosContainer);
+      } else {
+        photosContainer.innerHTML = '';
+      }
+
+      document.getElementById('readModal').classList.add('open');
+    }
+
+    function closeReadModal(e = null) {
+      if (e && e.target && e.target.id !== 'readModal') return;
+      document.getElementById('readModal').classList.remove('open');
+      activeReadPostId = null;
+    }
+
+    document.getElementById('readerEditBtn').addEventListener('click', () => {
+      if (!activeReadPostId) return;
+      const id = activeReadPostId;
+      closeReadModal();
+      openPostModal(id);
+    });
+
+    document.getElementById('readerDeleteBtn').addEventListener('click', async () => {
+      if (!activeReadPostId) return;
+      const id = activeReadPostId;
+      await deletePost(id, true);
+    });
+
+    document.getElementById('readerPhotos').addEventListener('click', (e) => {
+      const tile = e.target.closest('.photo-tile.loaded');
+      if (tile) {
+        const img = tile.querySelector('img');
+        if (img && img.src) openLightbox(img.src);
+      }
+    });
+
+    // Event delegation on card grid: Edit, Delete, or Open Reader
     document.getElementById('postsFeed').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-action]');
       if (btn) {
+        e.stopPropagation();
         const postId = btn.getAttribute('data-post-id');
         const action = btn.getAttribute('data-action');
         if (action === 'edit') openPostModal(postId);
@@ -2856,10 +3207,9 @@
         return;
       }
 
-      const tile = e.target.closest('.photo-tile.loaded');
-      if (tile) {
-        const img = tile.querySelector('img');
-        if (img && img.src) openLightbox(img.src);
+      const card = e.target.closest('.journal-card[data-post-id]');
+      if (card) {
+        openReadModal(card.getAttribute('data-post-id'));
       }
     });
 
@@ -2897,7 +3247,6 @@
         if (files.length > 0) await handleIncomingPhotoFiles(files);
       });
 
-      // Allow pasting screenshots directly when writer modal is open
       postModal.addEventListener('paste', async (e) => {
         const items = Array.from((e.clipboardData && e.clipboardData.items) || []);
         const imageFiles = items
@@ -2994,6 +3343,7 @@
       const modal = document.getElementById('postModal');
       const titleEl = document.getElementById('postModalTitle');
       const idInput = document.getElementById('editPostId');
+      const dateInput = document.getElementById('postDate');
       const headingInput = document.getElementById('postHeading');
       const contentInput = document.getElementById('postContent');
       const saveBtn = document.getElementById('savePostBtn');
@@ -3007,6 +3357,7 @@
         titleEl.textContent = 'Edit Entry';
         saveBtn.textContent = 'Save Changes';
         idInput.value = post.id;
+        dateInput.value = post.entryDate || getLocalDateIso(post.createdAt || Date.now());
         headingInput.value = post.heading || '';
         contentInput.value = post.content || '';
 
@@ -3021,7 +3372,6 @@
           label: ph.sizeKb ? `${ph.sizeKb} KB` : 'Attached'
         }));
 
-        // Fetch any uncached github thumbnails for preview
         draftPhotos.forEach(async (item) => {
           if (item.storage === 'github' && !item.dataUrl && item.path) {
             const url = await fetchAndDecryptGithubPhoto(item).catch(() => null);
@@ -3035,6 +3385,7 @@
         titleEl.textContent = 'New Entry';
         saveBtn.textContent = 'Publish to Vault';
         idInput.value = '';
+        dateInput.value = getLocalDateIso();
         headingInput.value = '';
         contentInput.value = '';
       }
@@ -3052,6 +3403,7 @@
     document.getElementById('postForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editPostId').value;
+      const entryDate = document.getElementById('postDate').value || getLocalDateIso();
       const heading = document.getElementById('postHeading').value.trim();
       const content = document.getElementById('postContent').value;
       const saveBtn = document.getElementById('savePostBtn');
@@ -3103,6 +3455,7 @@
         if (editId) {
           const existing = session.diaryData.posts.find(p => p.id === editId);
           if (existing) {
+            existing.entryDate = entryDate;
             existing.heading = heading;
             existing.content = content;
             existing.photos = finalPhotos;
@@ -3112,6 +3465,7 @@
           const now = Date.now();
           session.diaryData.posts.unshift({
             id: 'p_' + now,
+            entryDate,
             heading,
             content,
             photos: finalPhotos,
@@ -3122,13 +3476,12 @@
 
         const saved = await saveDiaryChanges(editId ? `Edit entry: ${heading}` : `Add entry: ${heading}`);
         if (saved) {
-          // Clean up any removed GitHub photo files in background
           if (session.storageMode === 'github' && removedGithubPhotoPaths.length > 0) {
             const pathsToClean = [...removedGithubPhotoPaths];
             removedGithubPhotoPaths = [];
             for (const path of pathsToClean) {
-           await githubDeleteFile(session.owner, session.privateRepo, path, `Remove photo ${path}`, session.token);
-         }
+              await githubDeleteFile(session.owner, session.privateRepo, path, `Remove photo ${path}`, session.token);
+            }
           }
           closePostModal();
           sortPosts();
@@ -3142,10 +3495,12 @@
       }
     });
 
-    async function deletePost(postId) {
+    async function deletePost(postId, fromReader = false) {
       const post = session.diaryData.posts.find(p => p.id === postId);
       if (!post) return;
       if (!confirm(`Delete "${post.heading}" permanently?`)) return;
+
+      if (fromReader) closeReadModal();
 
       const githubPhotosToDelete = (post.photos || []).filter(p => p.storage === 'github' && p.path);
 
@@ -3155,9 +3510,9 @@
 
       if (saved && session.storageMode === 'github' && githubPhotosToDelete.length > 0) {
         for (const p of githubPhotosToDelete) {
-       session.mediaCache.delete(p.id);
-       await githubDeleteFile(session.owner, session.privateRepo, p.path, `Delete photo ${p.id}`, session.token);
-     }
+          session.mediaCache.delete(p.id);
+          await githubDeleteFile(session.owner, session.privateRepo, p.path, `Delete photo ${p.id}`, session.token);
+        }
       }
     }
 
@@ -3165,6 +3520,7 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeLightbox();
+        closeReadModal();
         closePostModal();
         closeInAppPasswordModal();
         closeAdminModal();
