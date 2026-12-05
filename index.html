@@ -1202,6 +1202,51 @@
         grid-template-columns: 1fr;
       }
     }
+  /* Compact single-screen layout for New/Edit Entry modal */
+    #postModal .modal-card {
+      position: relative;
+      padding: 20px 26px 0;
+      max-height: 94vh;
+    }
+
+    #postModal .post-modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+    }
+
+    #postModal .writer-top-row {
+      margin-bottom: 12px;
+      padding-right: 34px;
+    }
+
+    #postModal .writer-body-input {
+      min-height: 140px;
+      height: clamp(150px, 32vh, 250px);
+      padding: 14px 16px;
+    }
+
+    #postModal .writer-meta-bar {
+      margin-top: 6px;
+    }
+
+    #postModal .photo-attach-section {
+      margin-top: 10px;
+      padding-top: 10px;
+    }
+
+    #postModal .photo-dropzone {
+      padding: 8px 14px;
+    }
+
+    #postModal .modal-footer {
+      position: sticky;
+      bottom: 0;
+      background: var(--bg-paper);
+      margin-top: 12px;
+      padding: 12px 0 18px;
+      z-index: 2;
+    }
   </style>
 </head>
 <body>
@@ -1484,10 +1529,8 @@
   <!-- ================= MODAL 1: WRITE / EDIT POST WITH FIXED DATE & PHOTOS ================= -->
   <div id="postModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="postModalTitle">New Entry</h3>
-        <button type="button" class="icon-btn" onclick="closePostModal()" title="Close">✕</button>
-      </div>
+      <span id="postModalTitle" style="display: none;"></span>
+      <button type="button" class="icon-btn post-modal-close" onclick="closePostModal()" title="Close">✕</button>
       <form id="postForm">
         <input type="hidden" id="editPostId" />
 
