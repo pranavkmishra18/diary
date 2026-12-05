@@ -455,32 +455,12 @@
       margin: 0 2px;
     }
 
-    /* Warm Header Banner (inspired by clean journal gallery) */
-    .journal-banner {
-      width: 100%;
-      height: 132px;
-      background: linear-gradient(180deg, #e7c9a6 0%, #f1dec6 52%, var(--bg-parchment) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 24px;
-    }
-
-    .banner-wordmark {
-      font-family: var(--font-display);
-      font-size: 2.35rem;
-      font-weight: 600;
-      color: var(--ink-espresso);
-      letter-spacing: 0.01em;
-      opacity: 0.92;
-    }
-
-    /* ================= 3. CENTERED GALLERY SHELL & CARD GRID ================= */
+    /* ================= 3. CENTERED GALLERY SHELL, TAG BAR & CARD GRID ================= */
     .blog-shell {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 32px 96px;
+      padding: 28px 32px 96px;
       flex: 1;
     }
 
@@ -490,15 +470,15 @@
       justify-content: space-between;
       gap: 20px;
       flex-wrap: wrap;
-      padding-bottom: 20px;
-      margin-bottom: 28px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border-light);
     }
 
     .journal-header-left {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .masthead-kicker {
@@ -522,6 +502,55 @@
       font-style: italic;
       font-size: 0.92rem;
       color: var(--ink-secondary);
+    }
+
+    /* Tag Filter Bar */
+    .tag-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .tag-pills-list {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag-filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tag-filter-pill:hover {
+      background: var(--bg-hover);
+      border-color: var(--accent-bronze);
+    }
+
+    .tag-filter-pill.active {
+      background: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #fdfaf4;
+    }
+
+    .tag-count {
+      font-size: 0.72rem;
+      opacity: 0.75;
     }
 
     /* 3-Column Card Grid: Left to Right, Latest to Oldest */
@@ -590,6 +619,27 @@
     body.sans-reading .card-excerpt,
     body.sans-reading .reader-body {
       font-family: var(--font-sans);
+    }
+
+    .card-tags-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 12px;
+    }
+
+    .card-tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--accent-burgundy);
+      background: var(--accent-burgundy-soft);
+      border: 1px solid var(--accent-burgundy-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .card-footer {
@@ -746,7 +796,7 @@
       margin-bottom: 22px;
     }
 
-    /* ================= 4. MODALS (READER, WRITER, LIGHTBOX & SETTINGS) ================= */
+    /* ================= 4. MODALS (READER, WRITER, TAGS, LIGHTBOX & SETTINGS) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -801,6 +851,13 @@
       text-transform: uppercase;
       color: var(--accent-bronze);
       margin-bottom: 4px;
+    }
+
+    .reader-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
     }
 
     .reader-title {
@@ -961,6 +1018,119 @@
       margin-top: 10px;
       font-size: 0.78rem;
       color: var(--ink-muted);
+    }
+
+    /* Tag Selector inside Writer Modal */
+    .writer-tags-bar {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--bg-paper-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .writer-tags-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-right: 2px;
+    }
+
+    .tag-toggle-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-paper);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .tag-toggle-pill:hover {
+      border-color: var(--accent-bronze);
+      background: var(--bg-hover);
+    }
+
+    .tag-toggle-pill.selected {
+      background: var(--accent-burgundy);
+      border-color: var(--accent-burgundy);
+      color: #fdfaf4;
+    }
+
+    .writer-tag-inline-add {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+
+    .writer-tag-inline-add input {
+      width: 120px;
+      padding: 3px 8px;
+      font-size: 0.76rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--ink-espresso);
+      outline: none;
+    }
+
+    .writer-tag-inline-add input:focus {
+      border-color: var(--accent-burgundy);
+    }
+
+    /* Manage Tags Modal */
+    .tag-manage-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .tag-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--bg-paper-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    .tag-manage-name {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-espresso);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tag-manage-usage {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .tag-manage-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
     }
 
     /* Photo Attachment Bar in Editor */
@@ -1176,14 +1346,8 @@
       .topbar-divider {
         display: none;
       }
-      .journal-banner {
-        height: 98px;
-      }
-      .banner-wordmark {
-        font-size: 1.85rem;
-      }
       .blog-shell {
-        padding: 12px 16px 76px;
+        padding: 20px 16px 76px;
       }
       .posts-grid {
         grid-template-columns: 1fr;
@@ -1202,7 +1366,8 @@
         grid-template-columns: 1fr;
       }
     }
-  /* Compact single-screen layout for New/Edit Entry modal */
+
+    /* Compact single-screen layout for New/Edit Entry modal */
     #postModal .modal-card {
       position: relative;
       padding: 20px 26px 0;
@@ -1216,13 +1381,13 @@
     }
 
     #postModal .writer-top-row {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       padding-right: 34px;
     }
 
     #postModal .writer-body-input {
-      min-height: 140px;
-      height: clamp(150px, 32vh, 250px);
+      min-height: 125px;
+      height: clamp(135px, 28vh, 230px);
       padding: 14px 16px;
     }
 
@@ -1481,10 +1646,6 @@
       </div>
     </header>
 
-    <div class="journal-banner">
-      <span class="banner-wordmark" id="bannerTitle">Journal</span>
-    </div>
-
     <main class="blog-shell">
       <section class="journal-header">
         <div class="journal-header-left">
@@ -1497,6 +1658,14 @@
             + New Entry
           </button>
         </div>
+      </section>
+
+      <!-- Tag Filter Bar -->
+      <section class="tag-filter-bar" aria-label="Filter entries by tag">
+        <div id="tagFilterList" class="tag-pills-list"></div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="openManageTagsModal()">
+          Manage Tags
+        </button>
       </section>
 
       <div id="postsFeed" class="posts-grid"></div>
@@ -1520,13 +1689,14 @@
         </div>
       </div>
 
+      <div id="readerTags" class="reader-tags" style="display: none;"></div>
       <h2 class="reader-title" id="readerTitle"></h2>
       <div class="reader-body" id="readerBody"></div>
       <div id="readerPhotos"></div>
     </div>
   </div>
 
-  <!-- ================= MODAL 1: WRITE / EDIT POST WITH FIXED DATE & PHOTOS ================= -->
+  <!-- ================= MODAL 1: WRITE / EDIT POST WITH FIXED DATE, TAGS & PHOTOS ================= -->
   <div id="postModal" class="modal-backdrop">
     <div class="modal-card">
       <span id="postModalTitle" style="display: none;"></span>
@@ -1563,6 +1733,16 @@
           <span>Encrypted with AES-256 · Ctrl/Cmd + Enter to save</span>
         </div>
 
+        <!-- Optional Tag Selector inside Writer -->
+        <div class="writer-tags-bar">
+          <span class="writer-tags-label">Tags:</span>
+          <div id="writerTagsList" style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;"></div>
+          <div class="writer-tag-inline-add">
+            <input type="text" id="writerNewTagInput" placeholder="+ New tag..." maxlength="28" />
+            <button type="button" class="btn btn-secondary btn-sm" style="padding: 3px 9px; font-size: 0.75rem;" onclick="addTagFromWriter()">Add</button>
+          </div>
+        </div>
+
         <!-- Photo Attachment Dropzone & Previews -->
         <div class="photo-attach-section">
           <div id="photoDropzone" class="photo-dropzone">
@@ -1584,6 +1764,27 @@
           <button type="submit" id="savePostBtn" class="btn btn-primary">Publish to Vault</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1B: MANAGE TAGS (ADD / EDIT / DELETE) ================= -->
+  <div id="manageTagsModal" class="modal-backdrop" onclick="closeManageTagsModal(event)">
+    <div class="modal-card" style="max-width: 460px;">
+      <div class="modal-header">
+        <h3>Manage Tags</h3>
+        <button type="button" class="icon-btn" onclick="closeManageTagsModal()" title="Close">✕</button>
+      </div>
+
+      <form id="addTagForm" class="tag-manage-add-row">
+        <input type="text" id="newTagInput" class="form-input" placeholder="e.g. Personal, Pranav..." maxlength="28" required />
+        <button type="submit" class="btn btn-primary btn-sm">+ Add</button>
+      </form>
+
+      <div id="manageTagsList" class="tag-manage-list"></div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeManageTagsModal()">Done</button>
+      </div>
     </div>
   </div>
 
@@ -1700,7 +1901,7 @@
       diarySha: null,
       authSha: null,
       authRegistry: null,
-      diaryData: { mediaKey: null, posts: [] },
+      diaryData: { mediaKey: null, tags: [], posts: [] },
       mediaCache: new Map(),
       mediaPending: new Map(),
       lastActivity: Date.now(),
@@ -1709,7 +1910,9 @@
     };
 
     let currentPage = 1;
+    let activeTagFilter = null; // null = All
     let activeReadPostId = null;
+    let draftTags = [];
     let draftPhotos = [];
     let removedGithubPhotoPaths = [];
 
@@ -1965,18 +2168,20 @@
     }
 
     /********************************************************************
-     * 4. SEAMLESS MIGRATION & DATE NORMALIZATION
+     * 4. SEAMLESS MIGRATION, TAGS & DATE NORMALIZATION
      ********************************************************************/
     function createStarterDiaryData(name = 'Pranav') {
       const now = Date.now();
       return {
         mediaKey: null,
+        tags: ['Personal'],
         posts: [
           {
             id: 'p_' + now,
             entryDate: getLocalDateIso(now),
             heading: `Welcome to ${name === 'Pranav' ? 'Pranav Diary' : name + "'s Diary"}`,
             content: 'Your private journal is encrypted end-to-end with AES-256 using your Email and Password.\n\nEach entry is anchored to its date and sorted chronologically from latest to oldest.',
+            tags: ['Personal'],
             photos: [],
             createdAt: now,
             updatedAt: now
@@ -1991,23 +2196,39 @@
       }
 
       if (Array.isArray(rawData.posts)) {
+        const tagSet = new Set(
+          Array.isArray(rawData.tags)
+            ? rawData.tags.map(t => String(t || '').trim()).filter(Boolean)
+            : []
+        );
+
         const posts = rawData.posts.map((p, idx) => {
           const created = typeof p.createdAt === 'number' ? p.createdAt : (p.updatedAt || Date.now() - idx * 1000);
           const validDate = typeof p.entryDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(p.entryDate)
             ? p.entryDate
             : getLocalDateIso(created);
+          const postTags = Array.isArray(p.tags)
+            ? [...new Set(p.tags.map(t => String(t || '').trim()).filter(Boolean))]
+            : [];
+          postTags.forEach(t => tagSet.add(t));
 
           return {
             id: p.id || `p_${Date.now()}_${idx}`,
             entryDate: validDate,
             heading: p.heading ? String(p.heading) : '',
             content: String(p.content || ''),
+            tags: postTags,
             photos: Array.isArray(p.photos) ? p.photos : [],
             createdAt: created,
             updatedAt: typeof p.updatedAt === 'number' ? p.updatedAt : created
           };
         });
-        return { mediaKey: rawData.mediaKey || null, posts };
+
+        return {
+          mediaKey: rawData.mediaKey || null,
+          tags: Array.from(tagSet),
+          posts
+        };
       }
 
       if (Array.isArray(rawData.months)) {
@@ -2027,7 +2248,7 @@
           entries.forEach((entry, idx) => {
             const datePart = (entry.dateLabel || '').trim();
             const titlePart = (entry.title || '').trim();
-            let heading = titlePart || datePart || month.label || 'Untitled Entry';
+            let heading = titlePart || datePart || month.label || '';
 
             let parsedTime = entry.updatedAt || null;
             if (!parsedTime && entry.isoDate) {
@@ -2048,6 +2269,7 @@
               entryDate,
               heading,
               content: String(entry.content || ''),
+              tags: [],
               photos: [],
               createdAt: parsedTime,
               updatedAt: entry.updatedAt || parsedTime
@@ -2055,7 +2277,7 @@
           });
         });
 
-        return { mediaKey: null, posts: migratedPosts };
+        return { mediaKey: null, tags: [], posts: migratedPosts };
       }
 
       return createStarterDiaryData(displayName);
@@ -2173,6 +2395,13 @@
 
       document.getElementById('readerEditBtn').innerHTML = EDIT_ICON_SVG;
       document.getElementById('readerDeleteBtn').innerHTML = TRASH_ICON_SVG;
+
+      document.getElementById('writerNewTagInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addTagFromWriter();
+        }
+      });
 
       try {
         const authFile = await loadLatestAuthRegistry();
@@ -2844,18 +3073,21 @@
       session.email = null;
       session.password = null;
       session.token = null;
-      session.diaryData = { mediaKey: null, posts: [] };
+      session.diaryData = { mediaKey: null, tags: [], posts: [] };
       session.mediaCache.clear();
       session.mediaPending.clear();
+      draftTags = [];
       draftPhotos = [];
       removedGithubPhotoPaths = [];
       activeReadPostId = null;
+      activeTagFilter = null;
       currentPage = 1;
       document.title = 'Personal Diary';
 
       closeLightbox();
       document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
       document.getElementById('postsFeed').innerHTML = '';
+      document.getElementById('tagFilterList').innerHTML = '';
       document.getElementById('paginationBar').style.display = 'none';
       document.getElementById('searchInput').value = '';
 
@@ -2866,7 +3098,220 @@
     }
 
     /********************************************************************
-     * 14. GALLERY FEED, PAGINATION, READER MODAL & ENCRYPTED PHOTOS
+     * 14. TAG FILTERING & EXTERNAL TAG MANAGEMENT (ADD / EDIT / DELETE)
+     ********************************************************************/
+    function getAllTags() {
+      if (!session.diaryData) return [];
+      if (!Array.isArray(session.diaryData.tags)) session.diaryData.tags = [];
+      return session.diaryData.tags;
+    }
+
+    function findTagCaseInsensitive(name) {
+      const lower = name.trim().toLowerCase();
+      return getAllTags().find(t => t.toLowerCase() === lower) || null;
+    }
+
+    function selectTagFilter(tagName) {
+      activeTagFilter = tagName || null;
+      currentPage = 1;
+      renderTagFilterBar();
+      renderFeed();
+    }
+
+    function renderTagFilterBar() {
+      const listEl = document.getElementById('tagFilterList');
+      const allPosts = (session.diaryData && session.diaryData.posts) || [];
+      const tags = getAllTags();
+
+      let html = `
+        <button type="button" class="tag-filter-pill ${activeTagFilter === null ? 'active' : ''}" onclick="selectTagFilter(null)">
+          All <span class="tag-count">(${allPosts.length})</span>
+        </button>
+      `;
+
+      tags.forEach((tag) => {
+        const count = allPosts.filter(p => Array.isArray(p.tags) && p.tags.includes(tag)).length;
+        const isActive = activeTagFilter === tag;
+        html += `
+          <button type="button" class="tag-filter-pill ${isActive ? 'active' : ''}" data-filter-tag="${escapeHtml(tag)}">
+            ${escapeHtml(tag)} <span class="tag-count">(${count})</span>
+          </button>
+        `;
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    document.getElementById('tagFilterList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-filter-tag]');
+      if (!btn) return;
+      selectTagFilter(btn.getAttribute('data-filter-tag'));
+    });
+
+    function openManageTagsModal() {
+      document.getElementById('newTagInput').value = '';
+      renderManageTagsList();
+      document.getElementById('manageTagsModal').classList.add('open');
+      setTimeout(() => document.getElementById('newTagInput').focus(), 50);
+    }
+
+    function closeManageTagsModal(e = null) {
+      if (e && e.target && e.target.id !== 'manageTagsModal') return;
+      document.getElementById('manageTagsModal').classList.remove('open');
+    }
+
+    function renderManageTagsList() {
+      const container = document.getElementById('manageTagsList');
+      const tags = getAllTags();
+      const allPosts = (session.diaryData && session.diaryData.posts) || [];
+
+      if (tags.length === 0) {
+        container.innerHTML = '<p style="font-size: 0.85rem; color: var(--ink-muted); text-align: center; padding: 18px 0;">No tags yet. Add one above to organize your entries.</p>';
+        return;
+      }
+
+      container.innerHTML = tags.map((tag) => {
+        const count = allPosts.filter(p => Array.isArray(p.tags) && p.tags.includes(tag)).length;
+        return `
+          <div class="tag-manage-row">
+            <div class="tag-manage-name">
+              <span>${escapeHtml(tag)}</span>
+              <span class="tag-manage-usage">${count} ${count === 1 ? 'entry' : 'entries'}</span>
+            </div>
+            <div class="tag-manage-actions">
+              <button type="button" class="icon-btn edit" data-tag-action="rename" data-tag-name="${escapeHtml(tag)}" title="Rename tag">${EDIT_ICON_SVG}</button>
+              <button type="button" class="icon-btn delete" data-tag-action="delete" data-tag-name="${escapeHtml(tag)}" title="Delete tag">${TRASH_ICON_SVG}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('addTagForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newTagInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      if (findTagCaseInsensitive(raw)) {
+        showToast(`Tag "${raw}" already exists.`, 'error');
+        return;
+      }
+
+      getAllTags().push(raw);
+      input.value = '';
+      renderManageTagsList();
+      renderTagFilterBar();
+      await saveDiaryChanges(`Add tag: ${raw}`);
+    });
+
+    document.getElementById('manageTagsList').addEventListener('click', async (e) => {
+      const btn = e.target.closest('button[data-tag-action]');
+      if (!btn) return;
+      const action = btn.getAttribute('data-tag-action');
+      const tagName = btn.getAttribute('data-tag-name');
+
+      if (action === 'rename') {
+        const updated = prompt(`Rename tag "${tagName}" to:`, tagName);
+        if (updated === null) return;
+        const clean = updated.trim();
+        if (!clean || clean === tagName) return;
+
+        const duplicate = findTagCaseInsensitive(clean);
+        if (duplicate && duplicate !== tagName) {
+          showToast(`Tag "${duplicate}" already exists.`, 'error');
+          return;
+        }
+
+        const tags = getAllTags();
+        const idx = tags.indexOf(tagName);
+        if (idx !== -1) tags[idx] = clean;
+
+        session.diaryData.posts.forEach(p => {
+          if (Array.isArray(p.tags) && p.tags.includes(tagName)) {
+            p.tags = [...new Set(p.tags.map(t => (t === tagName ? clean : t)))];
+          }
+        });
+
+        if (activeTagFilter === tagName) activeTagFilter = clean;
+
+        renderManageTagsList();
+        renderTagFilterBar();
+        renderFeed();
+        await saveDiaryChanges(`Rename tag: ${tagName} -> ${clean}`);
+      }
+
+      if (action === 'delete') {
+        if (!confirm(`Delete tag "${tagName}"? It will be removed from all entries.`)) return;
+
+        session.diaryData.tags = getAllTags().filter(t => t !== tagName);
+        session.diaryData.posts.forEach(p => {
+          if (Array.isArray(p.tags)) {
+            p.tags = p.tags.filter(t => t !== tagName);
+          }
+        });
+
+        if (activeTagFilter === tagName) activeTagFilter = null;
+
+        renderManageTagsList();
+        renderTagFilterBar();
+        renderFeed();
+        await saveDiaryChanges(`Delete tag: ${tagName}`);
+      }
+    });
+
+    function renderWriterTags() {
+      const container = document.getElementById('writerTagsList');
+      const allTags = getAllTags();
+      if (allTags.length === 0) {
+        container.innerHTML = '<span style="font-size: 0.75rem; color: var(--ink-muted);">No tags yet</span>';
+        return;
+      }
+
+      container.innerHTML = allTags.map(tag => {
+        const isSelected = draftTags.includes(tag);
+        return `
+          <button type="button" class="tag-toggle-pill ${isSelected ? 'selected' : ''}" data-writer-tag="${escapeHtml(tag)}">
+            ${escapeHtml(tag)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('writerTagsList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-writer-tag]');
+      if (!btn) return;
+      const tag = btn.getAttribute('data-writer-tag');
+      if (draftTags.includes(tag)) {
+        draftTags = draftTags.filter(t => t !== tag);
+      } else {
+        draftTags.push(tag);
+      }
+      renderWriterTags();
+    });
+
+    function addTagFromWriter() {
+      const input = document.getElementById('writerNewTagInput');
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const existing = findTagCaseInsensitive(raw);
+      const tagToUse = existing || raw;
+
+      if (!existing) {
+        getAllTags().push(tagToUse);
+      }
+      if (!draftTags.includes(tagToUse)) {
+        draftTags.push(tagToUse);
+      }
+
+      input.value = '';
+      renderWriterTags();
+      renderTagFilterBar();
+    }
+
+    /********************************************************************
+     * 15. GALLERY FEED, PAGINATION, READER MODAL & ENCRYPTED PHOTOS
      ********************************************************************/
     function enterUnlockedApp() {
       document.getElementById('authWrapper').style.display = 'none';
@@ -2878,7 +3323,6 @@
       document.title = journalName;
       document.getElementById('brandName').innerHTML = `${escapeHtml(journalName)}<span class="brand-dot">.</span>`;
       document.getElementById('blogTitle').textContent = journalName;
-      document.getElementById('bannerTitle').textContent = 'Journal';
       document.getElementById('userBadge').textContent = isAdminCloud
         ? 'Cloud Vault · AES-256'
         : 'Device Vault · AES-256';
@@ -2889,15 +3333,17 @@
       document.getElementById('adminSettingsBtn').style.display = isAdminCloud ? 'inline-flex' : 'none';
 
       currentPage = 1;
+      activeTagFilter = null;
       startInactivityWatcher();
       sortPosts();
+      renderTagFilterBar();
       renderFeed();
     }
 
     // Strict chronological sort by entryDate (Latest -> Oldest). Editing never moves an entry to the top.
     function sortPosts() {
       if (!session.diaryData || !Array.isArray(session.diaryData.posts)) {
-        session.diaryData = { mediaKey: null, posts: [] };
+        session.diaryData = { mediaKey: null, tags: [], posts: [] };
       }
       session.diaryData.posts.sort((a, b) => {
         const dateA = a.entryDate || getLocalDateIso(a.createdAt || 0);
@@ -3095,12 +3541,17 @@
       }
 
       const filtered = allPosts.filter(post => {
+        if (activeTagFilter && (!Array.isArray(post.tags) || !post.tags.includes(activeTagFilter))) {
+          return false;
+        }
         if (!query) return true;
+        const postTags = Array.isArray(post.tags) ? post.tags.join(' ').toLowerCase() : '';
         return (
           (post.heading || '').toLowerCase().includes(query) ||
           (post.content || '').toLowerCase().includes(query) ||
           formatDisplayDate(post.entryDate).toLowerCase().includes(query) ||
-          (post.entryDate || '').includes(query)
+          (post.entryDate || '').includes(query) ||
+          postTags.includes(query)
         );
       });
 
@@ -3118,10 +3569,14 @@
 
       if (filtered.length === 0) {
         document.getElementById('paginationBar').style.display = 'none';
+        const reason = activeTagFilter
+          ? `No entries found under "${escapeHtml(activeTagFilter)}"${query ? ` matching "${escapeHtml(query)}"` : ''}.`
+          : `Nothing matched "${escapeHtml(query)}".`;
         feed.innerHTML = `
           <div class="empty-state">
             <h3>No Matching Entries</h3>
-            <p>Nothing matched "${escapeHtml(query)}".</p>
+            <p>${reason}</p>
+            ${activeTagFilter ? '<button type="button" class="btn btn-secondary" onclick="selectTagFilter(null)">Show All Entries</button>' : ''}
           </div>
         `;
         return;
@@ -3144,11 +3599,17 @@
           : '';
         const excerptStyle = post.heading ? '' : 'style="-webkit-line-clamp: 7;"';
 
+        const postTags = Array.isArray(post.tags) ? post.tags : [];
+        const tagsHtml = postTags.length > 0
+          ? `<div class="card-tags-row">${postTags.map(t => `<span class="card-tag-chip">${escapeHtml(t)}</span>`).join('')}</div>`
+          : '';
+
         return `
           <article class="journal-card" data-post-id="${escapeHtml(post.id)}">
             <div class="card-preview">
               ${titleHtml}
               <div class="card-excerpt" ${excerptStyle}>${escapeHtml(post.content)}</div>
+              ${tagsHtml}
             </div>
             <div class="card-footer">
               <div class="card-meta">
@@ -3174,6 +3635,17 @@
       activeReadPostId = post.id;
       document.getElementById('readerDate').textContent = formatDisplayDate(post.entryDate);
       document.getElementById('readerReadTime').textContent = estimateReadTime(post.content);
+
+      const readerTagsEl = document.getElementById('readerTags');
+      const postTags = Array.isArray(post.tags) ? post.tags : [];
+      if (postTags.length > 0) {
+        readerTagsEl.innerHTML = postTags.map(t => `<span class="card-tag-chip">${escapeHtml(t)}</span>`).join('');
+        readerTagsEl.style.display = 'flex';
+      } else {
+        readerTagsEl.innerHTML = '';
+        readerTagsEl.style.display = 'none';
+      }
+
       const titleEl = document.getElementById('readerTitle');
       if (post.heading) {
         titleEl.textContent = post.heading;
@@ -3268,7 +3740,7 @@
     });
 
     /********************************************************************
-     * 15. WRITE / EDIT / DELETE POSTS & PHOTO ATTACHMENTS
+     * 16. WRITE / EDIT / DELETE POSTS & PHOTO ATTACHMENTS
      ********************************************************************/
     function setupPhotoInputHandlers() {
       const fileInput = document.getElementById('photoFileInput');
@@ -3404,6 +3876,7 @@
 
       draftPhotos = [];
       removedGithubPhotoPaths = [];
+      document.getElementById('writerNewTagInput').value = '';
 
       if (postId) {
         const post = session.diaryData.posts.find(p => p.id === postId);
@@ -3414,6 +3887,7 @@
         dateInput.value = post.entryDate || getLocalDateIso(post.createdAt || Date.now());
         headingInput.value = post.heading || '';
         contentInput.value = post.content || '';
+        draftTags = Array.isArray(post.tags) ? [...post.tags] : [];
 
         const existingPhotos = Array.isArray(post.photos) ? post.photos : [];
         draftPhotos = existingPhotos.map(ph => ({
@@ -3442,8 +3916,10 @@
         dateInput.value = getLocalDateIso();
         headingInput.value = '';
         contentInput.value = '';
+        draftTags = activeTagFilter ? [activeTagFilter] : [];
       }
 
+      renderWriterTags();
       renderDraftPhotos();
       updateWordCount();
       modal.classList.add('open');
@@ -3461,7 +3937,6 @@
       const heading = document.getElementById('postHeading').value.trim();
       const content = document.getElementById('postContent').value;
       const saveBtn = document.getElementById('savePostBtn');
-
 
       const origBtnText = saveBtn.textContent;
       saveBtn.disabled = true;
@@ -3504,6 +3979,7 @@
         }
 
         saveBtn.textContent = 'Saving entry...';
+        const cleanTags = [...new Set(draftTags)];
 
         if (editId) {
           const existing = session.diaryData.posts.find(p => p.id === editId);
@@ -3511,6 +3987,7 @@
             existing.entryDate = entryDate;
             existing.heading = heading;
             existing.content = content;
+            existing.tags = cleanTags;
             existing.photos = finalPhotos;
             existing.updatedAt = Date.now();
           }
@@ -3521,6 +3998,7 @@
             entryDate,
             heading,
             content,
+            tags: cleanTags,
             photos: finalPhotos,
             createdAt: now,
             updatedAt: now
@@ -3539,6 +4017,7 @@
           }
           closePostModal();
           sortPosts();
+          renderTagFilterBar();
           renderFeed();
         }
       } catch (err) {
@@ -3560,6 +4039,7 @@
       const githubPhotosToDelete = (post.photos || []).filter(p => p.storage === 'github' && p.path);
 
       session.diaryData.posts = session.diaryData.posts.filter(p => p.id !== postId);
+      renderTagFilterBar();
       renderFeed();
       const saved = await saveDiaryChanges(`Delete entry: ${label}`);
 
@@ -3577,6 +4057,7 @@
         closeLightbox();
         closeReadModal();
         closePostModal();
+        closeManageTagsModal();
         closeInAppPasswordModal();
         closeAdminModal();
       }
